@@ -14,16 +14,16 @@ let AppController = class AppController {
     constructor(appService) {
         this.appService = appService;
     }
-    getHello() {
-        return this.appService.getHello();
+    getInfo() {
+        return this.appService.getInfo();
     }
 };
 __decorate([
     Get(),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
-    __metadata("design:returntype", String)
-], AppController.prototype, "getHello", null);
+    __metadata("design:returntype", Object)
+], AppController.prototype, "getInfo", null);
 AppController = __decorate([
     Controller(),
     __metadata("design:paramtypes", [AppService])

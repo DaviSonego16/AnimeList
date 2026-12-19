@@ -1,3 +1,6 @@
 export declare class AppService {
-    getHello(): string;
+    getInfo(): {
+        name: string;
+        status: 'ok';
+    };
 }

@@ -25,6 +25,46 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## AnimeList API
+
+The API persists shared catalog records and user-owned library entries in MongoDB.
+Set the following environment variables before starting the service; copy
+`.env.example` to `apps/api/.env` as a starting point. This file is loaded by the
+API regardless of the process working directory and is ignored by git.
+Generate `JWT_SECRET` with a cryptographically secure random generator (for
+example, `openssl rand -base64 32`); it must contain at least 32 bytes.
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string |
+| `JWT_SECRET` | HS256 signing secret for bearer tokens |
+| `CORS_ORIGIN` | One allowed browser origin, or a comma-separated list (for example `http://localhost:4200,https://animelist.example.com`) |
+
+All routes below are served under the global `/api` prefix.
+
+- `POST /api/auth/register` and `POST /api/auth/login` accept `{ "email", "password" }`
+  and return `{ "accessToken": "...", "user": { "id": "...", "email": "..." } }`.
+- `GET /api/auth/me` returns the authenticated user's profile.
+- `GET /api/library` lists the authenticated user's entries; optional `status` and
+  `mediaType` query filters are supported.
+- `POST /api/library` adds catalog metadata and a user library entry. `provider` is
+  `anilist` or `openlibrary`; media types are `anime`, `manga`, and `book`.
+- `PATCH /api/library/:id` updates `status`, `progress`, and/or `notes`.
+- `DELETE /api/library/:id` removes an entry owned by the authenticated user.
+- `GET /api/catalog/search?q=...&mediaType=...` searches AniList for anime/manga
+  and Open Library for books.
+- `GET /api/health` reports API health.
+
+Protected routes require `Authorization: Bearer <accessToken>`. User email,
+provider metadata IDs, and `(userId, mediaItemId)` library pairs are uniquely
+indexed.
+
+`GET /api/library` and `POST /api/library` return library-entry objects with `_id`,
+`status`, optional `progress` and `notes`, plus a populated `mediaItem` object.
+The media item contains `provider`, `providerId`, `mediaType`, `title`, and
+optional `coverUrl`, `description`, `genres`, and `releaseYear`.
+`GET /api/catalog/search` returns an array of the same media-item objects.
+
 ## Project setup
 
 ```bash
