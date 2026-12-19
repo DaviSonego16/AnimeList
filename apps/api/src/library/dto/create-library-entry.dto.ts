@@ -59,6 +59,11 @@ export class CreateLibraryEntryDto {
   releaseYear?: number;
 
   @ValidateIf((_, value) => value !== undefined)
+  @IsString()
+  @MaxLength(500)
+  author?: string;
+
+  @ValidateIf((_, value) => value !== undefined)
   @IsEnum(libraryStatuses)
   status?: LibraryStatus;
 

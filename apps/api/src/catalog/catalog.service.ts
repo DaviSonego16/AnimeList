@@ -10,6 +10,7 @@ export interface CatalogSearchResult {
   description?: string;
   genres: string[];
   releaseYear?: number;
+  author?: string;
 }
 
 @Injectable()
@@ -34,6 +35,12 @@ export class CatalogService {
                 description(asHtml: false)
                 genres
                 seasonYear
+                staff(perPage: 5, sort: RELEVANCE) {
+                  edges {
+                    role
+                    node { name { full } }
+                  }
+                }
               }
             }
           }
@@ -54,6 +61,12 @@ export class CatalogService {
             description?: string | null;
             genres?: string[];
             seasonYear?: number | null;
+            staff?: {
+              edges?: Array<{
+                role?: string;
+                node?: { name?: { full?: string } };
+              }>;
+            };
           }>;
         };
       };
@@ -70,6 +83,13 @@ export class CatalogService {
       ...(item.description ? { description: item.description } : {}),
       genres: item.genres ?? [],
       ...(item.seasonYear ? { releaseYear: item.seasonYear } : {}),
+      ...((() => {
+        const staff = item.staff?.edges ?? [];
+        const preferred =
+          staff.find((edge) => /author|writer|story|manga/i.test(edge.role ?? ''))?.node?.name?.full ??
+          staff.find((edge) => edge.node?.name?.full)?.node?.name?.full;
+        return preferred ? { author: preferred } : {};
+      })()),
     }));
   }
 
@@ -78,7 +98,7 @@ export class CatalogService {
     url.searchParams.set('q', query);
     url.searchParams.set(
       'fields',
-      'key,title,cover_i,first_publish_year,subject,description',
+      'key,title,cover_i,first_publish_year,subject,description,author_name',
     );
     url.searchParams.set('limit', '20');
     const response = await fetch(url, {
@@ -96,6 +116,7 @@ export class CatalogService {
         first_publish_year?: number;
         subject?: string[];
         description?: string | string[];
+        author_name?: string[];
       }>;
     };
     return (payload.docs ?? []).map((book) => ({
@@ -115,6 +136,7 @@ export class CatalogService {
         : {}),
       genres: book.subject?.slice(0, 10) ?? [],
       ...(book.first_publish_year ? { releaseYear: book.first_publish_year } : {}),
+      ...(book.author_name?.[0] ? { author: book.author_name[0] } : {}),
     }));
   }
 }

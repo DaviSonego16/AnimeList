@@ -19,6 +19,7 @@ interface MediaItem {
   description?: string;
   genres?: string[];
   releaseYear?: number;
+  author?: string;
 }
 
 interface Progress {

@@ -10,8 +10,17 @@
 
       <div class="sidebar-section-label">{{ t.accountLabel }}</div>
       <nav class="side-nav" [attr.aria-label]="t.navLibrary">
-        <button class="side-nav-link active" type="button">
+        <button class="side-nav-link" [class.active]="selectedType === 'all'" type="button" (click)="selectedType = 'all'">
           <span class="nav-icon">▤</span>{{ t.navLibrary }}
+        </button>
+        <button class="side-nav-link" [class.active]="selectedType === 'anime'" type="button" (click)="selectedType = 'anime'">
+          <span class="nav-icon">◉</span>{{ t.anime }}
+        </button>
+        <button class="side-nav-link" [class.active]="selectedType === 'manga'" type="button" (click)="selectedType = 'manga'">
+          <span class="nav-icon">◆</span>{{ t.manga }}
+        </button>
+        <button class="side-nav-link" [class.active]="selectedType === 'book'" type="button" (click)="selectedType = 'book'">
+          <span class="nav-icon">▰</span>{{ t.books }}
         </button>
         <button class="side-nav-link" type="button" (click)="openSearch()">
           <span class="nav-icon">⌕</span>{{ t.navDiscover }}
@@ -137,6 +146,9 @@
                     <h2 [title]="entry.mediaItem.title">{{ entry.mediaItem.title }}</h2>
                     <button class="remove-button" type="button" (click)="removeEntry(entry)" [attr.aria-label]="t.remove" [title]="t.remove">×</button>
                   </div>
+                  @if (entry.mediaItem.author) {
+                    <p class="media-author">{{ t.byAuthor }} {{ entry.mediaItem.author }}</p>
+                  }
                   @if (entry.mediaItem.releaseYear) {
                     <p class="media-year">{{ entry.mediaItem.releaseYear }}</p>
                   }
@@ -295,6 +307,9 @@
               }
               <div class="result-info">
                 <strong>{{ item.title }}</strong>
+                @if (item.author) {
+                  <span>{{ t.byAuthor }} {{ item.author }}</span>
+                }
                 <span>{{ mediaTypeLabel(item.mediaType) }}@if (item.releaseYear) { · {{ item.releaseYear }}}</span>
               </div>
               <button class="secondary-button" type="button" [disabled]="saving()" (click)="addToLibrary(item)">{{ t.addToLibrary }}</button>

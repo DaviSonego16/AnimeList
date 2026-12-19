@@ -71,5 +71,6 @@
   "optionalProgress": "O progresso é opcional. Adicione quando quiser.",
   "progressNotSet": "Não informado",
   "total": "Total",
-  "accountLabel": "SEU ESPAÇO"
+  "accountLabel": "SEU ESPAÇO",
+  "byAuthor": "Por"
 }

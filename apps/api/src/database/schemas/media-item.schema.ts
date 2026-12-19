@@ -29,6 +29,9 @@ export class MediaItem {
 
   @Prop({ min: 0, max: 9999 })
   releaseYear?: number;
+
+  @Prop({ trim: true, maxlength: 500 })
+  author?: string;
 }
 
 export const MediaItemSchema = SchemaFactory.createForClass(MediaItem);

@@ -115,6 +115,7 @@ export class LibraryService {
       ...(dto.description !== undefined ? { description: dto.description } : {}),
       ...(dto.genres !== undefined ? { genres: dto.genres } : {}),
       ...(dto.releaseYear !== undefined ? { releaseYear: dto.releaseYear } : {}),
+      ...(dto.author !== undefined ? { author: dto.author } : {}),
     };
     try {
       return await this.mediaItems
@@ -159,6 +160,7 @@ export class LibraryService {
         ...(item.description ? { description: item.description } : {}),
         genres: item.genres,
         ...(item.releaseYear !== undefined ? { releaseYear: item.releaseYear } : {}),
+        ...(item.author ? { author: item.author } : {}),
       },
     };
   }
